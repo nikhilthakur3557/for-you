@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Propose Day 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    z-index: 2;
+  }
+
+  h1 {
+    color: #e63946;
+    font-size: 24px;
+  }
+
+  h2 {
+    color: #333;
+    margin-top: 5px;
+  }
+
+  #typing {
+    font-size: 16px;
+    color: #555;
+    min-height: 120px;
+    line-height: 1.6;
+  }
+
+  .footer {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #888;
+  }
+
+  button {
+    margin-top: 12px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #e63946;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 6s infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Propose Day 💕</h1>
+  <h2>Shikha 🌸</h2>
+
+  <div id="typing"></div>
+
+  <button onclick="playMusic()">▶ Play Music</button>
+
+  <div class="footer">
+    — From someone who chose you ❤️
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const text = 
+  "Zyada kuch kehna nahi hai...\n\n" +
+  "Bas itna sa hai ki tum ho,\n" +
+  "toh sab kuch perfect lagta hai.\n\n" +
+  "Dil ne bina soche samjhe\n" +
+  "sirf tumhe hi choose kiya 💖";
+
+  let i = 0;
+  function typeText() {
+    if (i < text.length) {
+      document.getElementById("typing").innerHTML += 
+        text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+      i++;
+      setTimeout(typeText, 50);
+    }
+  }
+  typeText();
+
+  function playMusic() {
+    document.getElementById("bgMusic").play();
+  }
+
+  // floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 400);
+</script>
+
+</body>
+</html>
